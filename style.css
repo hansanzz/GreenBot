@@ -1,0 +1,285 @@
+/* Variables para colores naturales */
+:root {
+    --color-primary: #4CAF50; /* Verde principal */
+    --color-secondary: #8BC34A; /* Verde más claro */
+    --color-dark: #388E3C; /* Verde oscuro */
+    --color-background: #F8F8F8;
+    --color-text: #333;
+    --color-card-bg: #FFFFFF;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* -------------------------------------- */
+/* ESTILOS DE NAVEGACIÓN Y HEADER */
+/* -------------------------------------- */
+
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 15px 40px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: var(--color-dark);
+    border-radius: 5px;
+}
+
+/* -------------------------------------- */
+/* ESTILOS DEL HERO Y CTA */
+/* -------------------------------------- */
+
+.hero {
+    background: url('plant-background.jpg') center/cover no-repeat; /* Reemplazar con una imagen de fondo de planta */
+    background-color: #e8f5e9;
+    padding: 80px 40px;
+    text-align: center;
+    color: var(--color-dark);
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    animation: slide-in 1s ease-out; /* Animación de entrada */
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    animation: slide-in 1.2s ease-out; /* Retraso en la animación */
+}
+
+.cta-button {
+    background-color: var(--color-dark);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-3px); /* Efecto 3D sutil */
+}
+
+/* -------------------------------------- */
+/* ESTILOS DE TARJETAS DE CONSEJOS */
+/* -------------------------------------- */
+
+.tips-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.tips-container h2 {
+    margin-bottom: 30px;
+    color: var(--color-dark);
+}
+
+.tip-card {
+    background-color: var(--color-card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    margin: 20px;
+    display: inline-block;
+    width: 30%; /* Para que quepan 3 en una línea */
+    vertical-align: top;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0; /* Preparación para la animación JS */
+    transform: translateY(20px); /* Preparación para la animación JS */
+}
+
+.tip-card i {
+    font-size: 3em;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.tip-card h3 {
+    color: var(--color-dark);
+    margin-top: 0;
+}
+
+/* Animación: Elevación al pasar el mouse */
+.tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* -------------------------------------- */
+/* ESTILOS DEL CHATBOT */
+/* -------------------------------------- */
+
+/* Botón Flotante */
+.chatbot-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--color-dark);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 1em;
+    z-index: 1000;
+}
+
+/* Ventana del Chatbot */
+.chatbot-popup {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    height: 450px;
+    background-color: var(--color-card-bg);
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.5); /* Preparación para animación JS */
+    opacity: 0; /* Preparación para animación JS */
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.chatbot-popup.visible {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.chatbot-popup.hidden {
+    display: none;
+}
+
+.chatbot-header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chatbot-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.chatbot-body {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+#chatbot-iframe-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.integration-note {
+    font-size: 0.8em;
+    color: #e57373;
+    border: 1px dashed #e57373;
+    padding: 5px;
+    text-align: center;
+}
+
+/* -------------------------------------- */
+/* DEFINICIÓN DE ANIMACIONES CSS */
+/* -------------------------------------- */
+
+/* 1. Animación de Pulso para el botón del chatbot (Llamada de atención) */
+@keyframes pulsate {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.pulsate-animation {
+    animation: pulsate 2s infinite;
+}
+
+/* 2. Animación de entrada para el Hero */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: slide-in 1s ease-out forwards;
+}
+
+/* style.css (Añadir al final) */
+
+/* OCULTAR EL WIDGET FLOTANTE POR DEFECTO DE VOICEFLOW 
+   Voiceflow suele crear un contenedor principal con una clase o ID específica. 
+   Esta es una forma común de apuntar a su contenedor raíz para ocultar su botón, 
+   pero mantener la funcionalidad del chat en la página.
+*/
+.vfrc-chat-button {
+    /* Oculta solo el botón de Voiceflow */
+    display: none !important; 
+}
+
+/* Si la regla anterior no funciona, puede que necesites apuntar a su contenedor padre */
+/* .voiceflow-chat-widget {
+    display: none !important; 
+} */

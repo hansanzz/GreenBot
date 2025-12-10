@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenBot | Cuidado de Plantas y Árboles con IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="fade-in">
+        <nav>
+            <div class="logo"><i class="fas fa-seedling"></i> GreenBot</div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#cuidados">Guía de Cuidados</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section class="hero">
+            <h1>Tu Jardín Inteligente. Plantas Felices.</h1>
+            <p>Descubre los mejores cuidados para cada tipo de planta y resuelve tus dudas con nuestro **Chatbot IA**.</p>
+            <button class="cta-button">Explorar Guías</button>
+        </section>
+
+        <section id="cuidados" class="tips-container">
+            <h2>Guía Rápida de Cuidados Esenciales</h2>
+            
+            <div class="tip-card" data-tip="Riego">
+                <i class="fas fa-water"></i>
+                <h3>Riego</h3>
+                <p>La mayoría de las plantas de interior necesitan riego cuando la capa superior del sustrato está seca al tacto.</p>
+            </div>
+
+            <div class="tip-card" data-tip="Luz">
+                <i class="fas fa-sun"></i>
+                <h3>Luz Solar</h3>
+                <p>Investiga la necesidad de luz específica. Algunas requieren luz indirecta brillante, otras sombra.</p>
+            </div>
+
+            <div class="tip-card" data-tip="Sustrato">
+                <i class="fas fa-fill-drip"></i>
+                <h3>Sustrato</h3>
+                <p>Un buen drenaje es clave. Evita que el agua se estanque para prevenir la pudrición de la raíz.</p>
+            </div>
+        </section>
+    </main>
+     <script src="script.js"></script>
+
+    <script type="text/javascript">
+  (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '693978555033d70856e80c4a' },
+          url: 'https://general-runtime.voiceflow.com',
+          versionID: 'production',
+          voice: {
+            url: "https://runtime-api.voiceflow.com"
+          }
+        });
+      }
+      v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+</script>
+
+    </body>
+</html>
